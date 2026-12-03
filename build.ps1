@@ -15,4 +15,9 @@ Copy-Item -Force scripts\*.ps1 $app
 & "$app\Media Transcriber.exe" --self-test | Out-Null
 Get-Content "$app\self_test.json" -ErrorAction SilentlyContinue
 $iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
-if ($iscc) { & $iscc build\MediaTranscriber.iss } else { Write-Warning "Inno Setup non trovato: installer non creato." }
+if ($iscc) {
+    # percorso corto (unita' virtuale) per evitare il limite di 260 caratteri di Windows
+    $drv = (68..90 | ForEach-Object { [char]$_ + ":" } | Where-Object { -not (Test-Path "$_\") } | Select-Object -Last 1)
+    subst $drv $PSScriptRoot
+    try { & $iscc "$drv\build\MediaTranscriber.iss" } finally { subst $drv /D }
+} else { Write-Warning "Inno Setup non trovato: installer non creato." }
