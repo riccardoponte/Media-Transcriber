@@ -35,7 +35,7 @@ Name: "desktopicon"; Description: "Crea un'icona sul desktop"; GroupDescription:
 Name: "contextmenu"; Description: "Aggiungi ""Trascrivi con Media Transcriber"" al menu contestuale dei file audio e video"; GroupDescription: "Integrazione con Windows:"; Flags: unchecked
 
 [Files]
-Source: "{#Root}\dist\Media Transcriber\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#Root}\dist\Media Transcriber\*"; DestDir: "{app}"; Excludes: "\models\*,\bin\*,*.ps1,self_test.json"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#Root}\models\whisper\large-v3-turbo\*"; DestDir: "{app}\models\whisper\large-v3-turbo"; Flags: ignoreversion nocompression
 Source: "{#Root}\bin\ffmpeg.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
 Source: "{#Root}\scripts\Install_Context_Menu.ps1"; DestDir: "{app}"; Flags: ignoreversion
