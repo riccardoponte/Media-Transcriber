@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+build/work/
+build/pyinstaller.log
+dist/
+release/
+# file grandi: pubblicati come asset della release GitHub
+models/whisper/*/model.bin
+bin/ffmpeg.exe
+self_test.json
+
+# vecchia app copiata (non fa parte del progetto)
+MarkItDown Desktop/
+MarkItDown-Desktop-Setup-*.exe
+build/iscc.log
