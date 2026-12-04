@@ -19,9 +19,15 @@ Scarica `Media-Transcriber-Setup-1.0.0.exe` dalla pagina [Releases](../../releas
 
 ## Uso
 
-1. Trascina file o cartelle nella finestra (oppure **＋ File** / **＋ Cartella**).
-2. Scegli lingua, precisione (Veloce / Bilanciata / Massima) e formati.
-3. Premi **▶ Trascrivi**: il testo compare in tempo reale nell'anteprima; **Apri .md** e **Apri cartella** portano ai risultati.
+L'app si apre a tutto schermo sulla **schermata iniziale**: un'unica area di caricamento al centro.
+
+1. Trascina file o cartelle sull'area (oppure cliccala per scegliere i file): l'app passa all'**area di lavoro**.
+2. Nella colonna sinistra trovi la coda (**+ File**, **+ Cartella**, **Rimuovi**, **Svuota**, stato di ogni file) e le impostazioni: lingua, modello, precisione (Veloce / Bilanciata / Massima) su Automatico / CPU / GPU, formati, destinazione, filtro silenzi, tempi nel Markdown, fogli fotogrammi.
+3. Premi **▶ Trascrivi**: il testo compare in tempo reale con i tempi; **Copia**, **Apri .md** e **Apri cartella** portano ai risultati, la scheda **Registro** mostra i dettagli dell'elaborazione.
+
+## Interfaccia
+
+Interfaccia "Dark Premium" con pannelli in vetro smerigliato, onde sonore animate e microanimazioni, scritta in HTML/CSS (`src/ui`) e mostrata con **pywebview** nel motore WebView2 già incluso in Windows 10/11: nessuna risorsa online. Le animazioni si riducono automaticamente se in Windows sono disattivati gli effetti di animazione.
 
 Scorciatoie: `Ctrl+O` aggiungi file · `Ctrl+Invio` avvia/interrompi · `Canc` rimuovi dalla coda.
 
@@ -56,7 +62,9 @@ Compila l'exe con PyInstaller (`build\MediaTranscriber.spec`), copia modello e F
 
 ```
 src/transcriber_core.py   motore: modelli, decodifica, trascrizione, fotogrammi, output
-src/media_transcriber.py  interfaccia grafica (tkinter) e riga di comando
+src/media_transcriber.py  avvio, riga di comando e self-test
+src/gui_webview.py        finestra, coda, impostazioni, drag & drop, ponte verso l'interfaccia
+src/ui/                   interfaccia: index.html, styles.css (design system), app.js
 assets/                   logo (SVG/PNG/ICO)
 models/whisper/           modello large-v3-turbo (model.bin pubblicato come asset della release)
 bin/ffmpeg.exe            FFmpeg portabile (asset della release)

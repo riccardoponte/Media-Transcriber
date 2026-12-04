@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Transcriber</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="screen-home">
+
+<!-- ===================== Icone (sprite SVG) ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/><stop offset=".55" stop-color="#287BFF"/><stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="g-brand-h" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="22" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#287BFF"/><stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="g-bars" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#287BFF"/><stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="g-doc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A4A9A"/><stop offset="1" stop-color="#18295C"/>
+    </linearGradient>
+    <radialGradient id="g-platform" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#287BFF" stop-opacity=".75"/><stop offset=".6" stop-color="#287BFF" stop-opacity=".18"/><stop offset="1" stop-color="#287BFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <symbol id="i-cloud-upload" viewBox="0 0 24 24"><path d="M7 18.5H6.2a4.2 4.2 0 0 1-.6-8.36A6 6 0 0 1 17.2 8.4a4.6 4.6 0 0 1 .3 9.1"/><path d="M12 21v-8.5"/><path d="m8.6 15.6 3.4-3.4 3.4 3.4"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l11.3-7.2a.8.8 0 0 0 0-1.4L8.2 4.1a.8.8 0 0 0-1.2.7Z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.1"/><circle cx="4.5" cy="12" r="1.1"/><circle cx="4.5" cy="18" r="1.1"/></symbol>
+  <symbol id="i-file-play" viewBox="0 0 24 24"><path d="M14 2.8H7.2A2.2 2.2 0 0 0 5 5v14a2.2 2.2 0 0 0 2.2 2.2h9.6A2.2 2.2 0 0 0 19 19V7.8Z"/><path d="M14 2.8V8h5"/><path d="M10.2 11.2v5.6l4.4-2.8Z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2.8H7.2A2.2 2.2 0 0 0 5 5v14a2.2 2.2 0 0 0 2.2 2.2h9.6A2.2 2.2 0 0 0 19 19V7.8Z"/><path d="M14 2.8V8h5M8.8 12.5h6.4M8.8 16h6.4M8.8 9h2.6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 14.7a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1.1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1h-.2a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1.1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5v-.2a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3Z"/><path d="m4 7.3 8 4.5 8-4.5M12 11.8v9.4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h3.6l2 2.4h7a2.2 2.2 0 0 1 2.2 2.2v7.9a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2Z"/></symbol>
+  <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h3.6l2 2.4h7a2.2 2.2 0 0 1 2.2 2.2v7.9a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2Z"/><path d="M12 10.5v6M9 13.5h6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V3.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M5 12.5v5.8A2.2 2.2 0 0 0 7.2 20.5h9.6a2.2 2.2 0 0 0 2.2-2.2v-5.8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5-5.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.4v.1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h1.5M6.5 8.5v7M10 5v14M13.5 8v8M17 10v4M20.5 12h.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5Z"/></symbol>
+</svg>
+
+<!-- ===================== Sfondo animato ===================== -->
+<div class="bg" aria-hidden="true">
+  <div class="bg-glow bg-glow-a"></div>
+  <div class="bg-glow bg-glow-b"></div>
+  <canvas id="waves"></canvas>
+</div>
+
+<!-- ===================== Header ===================== -->
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-logo" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="url(#g-brand)"/>
+        <g fill="#fff"><rect x="24.2" y="42.2" width="3.4" height="15.6" rx="1.7"/><rect x="30.6" y="35.6" width="3.4" height="28.8" rx="1.7"/><rect x="37" y="27.8" width="3.4" height="44.4" rx="1.7"/><rect x="43.4" y="33.2" width="3.4" height="33.6" rx="1.7"/><rect x="49.8" y="22.4" width="3.4" height="55.2" rx="1.7"/><rect x="56.2" y="33.2" width="3.4" height="33.6" rx="1.7"/><rect x="62.6" y="27.8" width="3.4" height="44.4" rx="1.7"/><rect x="69" y="35.6" width="3.4" height="28.8" rx="1.7"/><rect x="75.4" y="42.2" width="3.4" height="15.6" rx="1.7"/></g></svg>
+    </div>
+    <div class="brand-text">
+      <h1>Media Transcriber</h1>
+      <p>Trascrizione locale di audio e video con Whisper</p>
+    </div>
+  </div>
+  <button class="icon-btn" id="settings-open" data-action="open-settings" title="Impostazioni" aria-label="Apri le impostazioni" aria-controls="settings-drawer" aria-expanded="false">
+    <svg class="ic"><use href="#i-gear"/></svg>
+  </button>
+</header>
+
+<!-- ===================== Schermata 1: Home ===================== -->
+<main id="home" class="screen" aria-label="Caricamento file">
+  <div class="dropzone dropzone-hero" id="hero-drop" role="button" tabindex="0"
+       aria-label="Trascina qui audio e video oppure premi Invio per selezionare un file">
+    <div class="dropzone-inner">
+      <svg class="hero-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cloud-upload"/></svg>
+      <h2 class="hero-title" data-default="Trascina qui audio e video">Trascina qui audio e video</h2>
+      <p class="hero-sub" data-default="oppure clicca per selezionare un file">oppure clicca per selezionare un file</p>
+      <div class="divider"><span>Supporta</span></div>
+      <div class="badges" id="hero-badges"></div>
+      <div class="hero-busy" aria-live="polite"><span class="spinner"></span><span class="hero-busy-text">Aggiunta dei file…</span></div>
+    </div>
+  </div>
+</main>
+
+<!-- ===================== Schermata 2: Workspace ===================== -->
+<main id="workspace" class="screen" aria-label="Area di lavoro">
+  <aside class="side">
+    <!-- Caricamento compatto -->
+    <div class="dropzone dropzone-compact" id="side-drop" role="button" tabindex="0"
+         aria-label="Aggiungi audio e video">
+      <div class="dropzone-inner">
+        <svg class="compact-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cloud-upload"/></svg>
+        <strong>Trascina qui audio e video</strong>
+        <small>mp3 · m4a · wav · ogg · opus · mp4 · mov · mkv · webm …</small>
+      </div>
+    </div>
+
+    <!-- Coda -->
+    <section class="card card-queue">
+      <div class="card-head">
+        <svg class="ic ic-accent"><use href="#i-list"/></svg>
+        <h3>Coda</h3><span class="muted small" id="queue-count">0 file</span>
+        <div class="head-actions">
+          <button class="link" data-action="add-files" title="Aggiungi file (Ctrl+O)">+ File</button>
+          <button class="link" data-action="add-folder" title="Aggiungi una cartella">+ Cartella</button>
+          <button class="link" data-action="remove" title="Rimuovi i file selezionati (Canc)">Rimuovi</button>
+          <button class="link" data-action="clear" title="Svuota la coda">Svuota</button>
+        </div>
+      </div>
+      <div class="queue" id="queue" role="listbox" aria-multiselectable="true" tabindex="0"></div>
+      <div class="queue-empty" id="queue-empty">
+        <svg class="ic-lg"><use href="#i-file-play"/></svg>
+        <span>La coda è vuota</span>
+      </div>
+    </section>
+
+  </aside>
+
+  <!-- Area risultato -->
+  <section class="card card-main glow-border">
+    <div class="main-head">
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" data-tab="transcript" aria-selected="true"><svg class="ic"><use href="#i-doc"/></svg>Trascrizione</button>
+        <button class="tab" role="tab" data-tab="log" aria-selected="false"><svg class="ic"><use href="#i-list"/></svg>Registro<span class="tab-badge" id="log-badge" hidden></span></button>
+        <span class="tab-ink" id="tab-ink"></span>
+      </div>
+      <div class="tools">
+        <button class="btn btn-glass" data-action="copy" title="Copia la trascrizione negli appunti"><svg class="ic"><use href="#i-copy"/></svg>Copia</button>
+        <button class="btn btn-glass" data-action="open-md" title="Apri il file Markdown"><svg class="ic"><use href="#i-export"/></svg>Apri .md</button>
+        <button class="btn btn-glass" data-action="open-dir" title="Apri la cartella dei risultati"><svg class="ic"><use href="#i-folder"/></svg>Apri cartella</button>
+      </div>
+    </div>
+    <div class="info-bar" id="info-bar"><svg class="ic ic-accent"><use href="#i-info"/></svg><span id="meta">Seleziona o trascrivi un file per vedere qui il risultato.</span></div>
+
+    <div class="panel-body">
+      <div class="tab-panel active" id="panel-transcript">
+        <div class="transcript" id="transcript" tabindex="0" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state">
+          <svg class="empty-art" viewBox="0 0 320 230" aria-hidden="true">
+            <ellipse cx="160" cy="196" rx="120" ry="20" fill="url(#g-platform)"/>
+            <ellipse cx="160" cy="196" rx="92" ry="12" fill="none" stroke="#3B82F6" stroke-opacity=".55" stroke-width="1.2"/>
+            <g class="empty-doc">
+              <path d="M104 34h76l36 36v112a10 10 0 0 1-10 10H104a10 10 0 0 1-10-10V44a10 10 0 0 1 10-10Z" fill="url(#g-doc)" stroke="#6E9BFF" stroke-opacity=".7" stroke-width="1.6"/>
+              <path d="M180 34v26a10 10 0 0 0 10 10h26" fill="#2B4C9E" stroke="#6E9BFF" stroke-opacity=".7" stroke-width="1.6"/>
+              <g stroke="#9DB8FF" stroke-opacity=".85" stroke-width="6" stroke-linecap="round"><path d="M114 82h50M114 102h70M114 122h40"/></g>
+              <g fill="url(#g-bars)" class="empty-bars">
+                <rect x="164" y="128" width="7" height="34" rx="3.5"/><rect x="176" y="114" width="7" height="62" rx="3.5"/><rect x="188" y="104" width="7" height="82" rx="3.5"/><rect x="200" y="118" width="7" height="54" rx="3.5"/><rect x="212" y="130" width="7" height="30" rx="3.5"/>
+              </g>
+            </g>
+            <g fill="#7FA8FF" class="empty-sparkles">
+              <path d="M60 78c.8 6 3.8 9 9.8 9.8-6 .8-9 3.8-9.8 9.8-.8-6-3.8-9-9.8-9.8 6-.8 9-3.8 9.8-9.8Z"/>
+              <path d="M246 40c.6 4.4 2.8 6.6 7.2 7.2-4.4.6-6.6 2.8-7.2 7.2-.6-4.4-2.8-6.6-7.2-7.2 4.4-.6 6.6-2.8 7.2-7.2Z"/>
+              <path d="M262 118c.5 3.6 2.3 5.4 5.9 5.9-3.6.5-5.4 2.3-5.9 5.9-.5-3.6-2.3-5.4-5.9-5.9 3.6-.5 5.4-2.3 5.9-5.9Z"/>
+              <circle cx="84" cy="42" r="2"/><circle cx="232" cy="88" r="1.6"/><circle cx="74" cy="138" r="1.6"/><circle cx="252" cy="160" r="1.8"/>
+            </g>
+          </svg>
+          <h4 id="empty-title">Nessuna trascrizione ancora</h4>
+          <p id="empty-text">Aggiungi un file alla coda e clicca su Trascrivi<br>per iniziare.</p>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-log">
+        <div class="log" id="log" tabindex="0"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<!-- ===================== Pannello impostazioni ===================== -->
+<div class="drawer-backdrop" id="drawer-backdrop" data-action="close-settings"></div>
+<aside class="drawer" id="settings-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-ico"><svg class="ic"><use href="#i-gear"/></svg></span>
+    <div><h3 id="drawer-title">Impostazioni</h3><p class="muted small">Le modifiche vengono salvate automaticamente</p></div>
+    <button class="icon-btn icon-btn-sm" data-action="close-settings" title="Chiudi (Esc)" aria-label="Chiudi le impostazioni"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <section class="drawer-section">
+      <h4>Trascrizione</h4>
+
+          <div class="field"><label>Lingua parlata</label><div class="select" data-key="lingua" data-icon="i-globe"></div></div>
+          <div class="field"><label>Modello</label><div class="select" data-key="modello" data-icon="i-cube"></div></div>
+          <div class="field"><label>Precisione</label>
+            <div class="field-pair">
+              <div class="select" data-key="qualita"></div>
+              <span class="muted small">su</span>
+              <div class="select" data-key="dispositivo"></div>
+            </div>
+          </div>
+          <div class="field"><label>Formati</label>
+            <div class="checks" id="formats">
+              <label class="check"><input type="checkbox" value="md"><span class="box"><svg><use href="#i-check"/></svg></span>Markdown</label>
+              <label class="check"><input type="checkbox" value="txt"><span class="box"><svg><use href="#i-check"/></svg></span>TXT</label>
+              <label class="check"><input type="checkbox" value="srt"><span class="box"><svg><use href="#i-check"/></svg></span>SRT</label>
+              <label class="check"><input type="checkbox" value="vtt"><span class="box"><svg><use href="#i-check"/></svg></span>VTT</label>
+            </div>
+          </div>
+          <div class="field"><label>Destinazione</label>
+            <div class="dest">
+              <svg class="ic ic-muted"><use href="#i-folder"/></svg>
+              <span id="dest-label" class="ellipsis">Accanto al file originale</span>
+              <button class="link underline" data-action="choose-out">Cambia</button>
+            </div>
+          </div>
+          <div class="toggles">
+            <label class="toggle"><input type="checkbox" data-key="vad"><span class="switch"></span>
+              <span class="toggle-text"><b>Filtro silenzi (VAD)</b><small>Evita frasi inventate nelle pause</small></span></label>
+            <label class="toggle"><input type="checkbox" data-key="tempi_md"><span class="switch"></span>
+              <span class="toggle-text"><b>Tempi nel Markdown</b><small>[mm:ss] su ogni frase, altrimenti paragrafi</small></span></label>
+            <div class="toggle-row">
+              <label class="toggle"><input type="checkbox" data-key="fotogrammi"><span class="switch"></span>
+                <span class="toggle-text"><b>Fogli fotogrammi (video)</b><small>Griglie 3×3 con l'orario su ogni riquadro</small></span></label>
+              <div class="select select-sm" data-key="fps"></div>
+            </div>
+          </div>
+    </section>
+    <section class="drawer-section">
+      <h4>Informazioni</h4>
+      <div class="about">
+        <div class="about-row"><span class="dot dot-live"></span><span><b>100% offline</b><small>Audio e testo restano sul PC, nessuna connessione Internet</small></span></div>
+        <div class="about-row"><svg class="ic ic-violet"><use href="#i-cube"/></svg><span><b id="about-model">Whisper</b><small>Modello di trascrizione in uso</small></span></div>
+        <div class="about-row"><svg class="ic ic-violet"><use href="#i-info"/></svg><span><b id="about-version">Versione</b><small>Media Transcriber</small></span></div>
+      </div>
+    </section>
+  </div>
+</aside>
+
+<!-- ===================== Barra inferiore ===================== -->
+<footer class="app-footer">
+  <div class="status" id="status" data-state="idle">
+    <span class="status-icon"><svg class="ic s-idle"><use href="#i-check-circle"/></svg><span class="spinner s-busy"></span><svg class="ic s-error"><use href="#i-alert"/></svg><svg class="ic s-stop"><use href="#i-stop"/></svg></span>
+    <span class="status-text" id="status-text">Pronto. Aggiungi file audio o video alla coda.</span>
+    <span class="status-pct" id="status-pct"></span>
+    <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+  <button class="btn-primary" id="go" data-action="go">
+    <svg class="ic go-play"><use href="#i-play"/></svg><svg class="ic go-stop"><use href="#i-stop"/></svg>
+    <span id="go-label">Trascrivi</span>
+  </button>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="drag-veil" aria-hidden="true"><div class="drag-veil-inner"><svg viewBox="0 0 24 24"><use href="#i-cloud-upload"/></svg><span>Rilascia per aggiungere alla coda</span></div></div>
+
+<script src="app.js"></script>
+</body>
+</html>

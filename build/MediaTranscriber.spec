@@ -4,10 +4,11 @@ import os
 from PyInstaller.utils.hooks import collect_all
 
 ROOT = os.path.abspath(os.path.join(SPECPATH, ".."))
-datas = [(os.path.join(ROOT, "assets"), "assets")]
+datas = [(os.path.join(ROOT, "assets"), "assets"), (os.path.join(ROOT, "src", "ui"), "ui")]
 binaries = []
 hiddenimports = []
-for pkg in ("faster_whisper", "ctranslate2", "av", "onnxruntime", "tkinterdnd2", "tokenizers"):
+for pkg in ("faster_whisper", "ctranslate2", "av", "onnxruntime", "tokenizers",
+            "webview", "clr_loader", "pythonnet"):
     d, b, h = collect_all(pkg)
     datas += d
     binaries += b
@@ -19,7 +20,7 @@ a = Analysis(
     binaries=binaries,
     datas=datas,
     hiddenimports=hiddenimports,
-    excludes=["torch", "tensorflow", "matplotlib", "pandas", "scipy", "IPython", "pytest"],
+    excludes=["tkinter", "torch", "tensorflow", "matplotlib", "pandas", "scipy", "IPython", "pytest"],
     noarchive=False,
 )
 pyz = PYZ(a.pure)
