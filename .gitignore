@@ -14,3 +14,4 @@ self_test.json
 MarkItDown Desktop/
 MarkItDown-Desktop-Setup-*.exe
 build/iscc.log
+build/selftest.json
