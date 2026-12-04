@@ -81,9 +81,49 @@ def user_models_dir() -> str:
     return os.path.abspath(os.path.expanduser(d))
 
 
-def settings_path() -> str:
+_data_dir: Optional[str] = None
+
+
+def data_dir() -> str:
+    """Cartella dei dati dell'app (impostazioni, cache dell'interfaccia).
+
+    Modalità portatile: `data` accanto all'app, così la cartella si può copiare
+    su una chiavetta o su un altro PC portandosi dietro tutto. Se la cartella
+    dell'app non è scrivibile si ricade su %APPDATA%. MT_DATA_DIR la forza.
+    """
+    global _data_dir
+    if _data_dir:
+        return _data_dir
+    cands = [os.environ.get("MT_DATA_DIR"), os.path.join(app_dir(), "data"), legacy_data_dir()]
+    for d in filter(None, cands):
+        try:
+            os.makedirs(d, exist_ok=True)
+            probe_file = os.path.join(d, ".scrivibile")
+            with open(probe_file, "w"):
+                pass
+            os.remove(probe_file)
+            _data_dir = d
+            return d
+        except OSError:
+            continue
+    _data_dir = legacy_data_dir()
+    return _data_dir
+
+
+def legacy_data_dir() -> str:
+    """Posizione usata dalle versioni non portatili (%APPDATA%/Media Transcriber)."""
     base = os.environ.get("APPDATA") or os.path.expanduser("~")
-    return os.path.join(base, APP_NAME, "settings.json")
+    return os.path.join(base, APP_NAME)
+
+
+def settings_path() -> str:
+    return os.path.join(data_dir(), "settings.json")
+
+
+def webview2_runtime_dir() -> Optional[str]:
+    """Runtime WebView2 "Fixed Version" incluso nella cartella dell'app, se presente."""
+    d = os.path.join(app_dir(), "webview2")
+    return d if os.path.isfile(os.path.join(d, "msedgewebview2.exe")) else None
 
 
 _NO_WINDOW = 0x08000000 if os.name == "nt" else 0
@@ -441,7 +481,7 @@ class Options:
     quality: str = "Bilanciata"
     vad: bool = True
     device: str = "auto"
-    formats: tuple = ("md", "txt", "srt")
+    formats: tuple = ("md", "txt", "testo", "srt")
     frames: bool = False
     frames_fps: float = 1.0
     frames_grid: str = "3x3"
@@ -567,6 +607,21 @@ def transcribe_file(path: str, opts: Options,
 LANG_NAMES = {code: name for name, code in LANGUAGES if code}
 
 
+def plain_paragraphs(segments, gap: float = 2.0) -> list[str]:
+    """Testo unico senza tempi: unisce i segmenti in paragrafi e va a capo
+    dopo una pausa più lunga di `gap` secondi."""
+    paras, cur, prev_end = [], [], None
+    for a, b, t in segments:
+        if prev_end is not None and a - prev_end > gap and cur:
+            paras.append(" ".join(cur))
+            cur = []
+        cur.append(t)
+        prev_end = b
+    if cur:
+        paras.append(" ".join(cur))
+    return paras
+
+
 def write_outputs(res: Result, opts: Options) -> None:
     out = res.out_dir
     name = os.path.splitext(os.path.basename(res.source))[0]
@@ -579,6 +634,11 @@ def write_outputs(res: Result, opts: Options) -> None:
             for a, b, t in segs:
                 fh.write(f"[{fmt(a)}-{fmt(b)}] {t}\n")
         res.files["txt"] = p
+    if "testo" in opts.formats:
+        p = os.path.join(out, "testo.txt")
+        with open(p, "w", encoding="utf-8") as fh:
+            fh.write("\n\n".join(plain_paragraphs(segs)) + "\n")
+        res.files["testo"] = p
     if "srt" in opts.formats:
         p = os.path.join(out, "trascrizione.srt")
         with open(p, "w", encoding="utf-8") as fh:
@@ -662,16 +722,8 @@ def markdown(res: Result, opts: Options) -> str:
         for a, b, t in res.segments:
             lines.append(f"**[{fmt(a)}–{fmt(b)}]** {t}  ")
     else:
-        # paragrafi: va a capo dopo pause > 2 s
-        para, prev_end = [], None
-        for a, b, t in res.segments:
-            if prev_end is not None and a - prev_end > 2.0 and para:
-                lines += [" ".join(para), ""]
-                para = []
-            para.append(t)
-            prev_end = b
-        if para:
-            lines.append(" ".join(para))
+        for para in plain_paragraphs(res.segments):
+            lines += [para, ""]
     lines += ["", "---", "",
               "> Trascrizione automatica generata in locale con Whisper: nomi propri, "
               "numeri e termini rari possono contenere errori. Whisper non distingue "
@@ -700,6 +752,8 @@ def self_test() -> dict:
     rep["modelli"] = [m.__dict__ for m in models]
     rep["modello_incluso"] = any(m.origin == "incluso" for m in models)
     rep["cuda"] = cuda_available()
+    rep["cartella_dati"] = data_dir()
+    rep["webview2"] = webview2_runtime_dir() or "runtime di Windows"
     ok = ok and bool(models)
     rep["stato"] = "OK" if ok else "ERRORE"
     return rep

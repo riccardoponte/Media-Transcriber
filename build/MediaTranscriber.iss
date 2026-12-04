@@ -35,11 +35,11 @@ Name: "desktopicon"; Description: "Crea un'icona sul desktop"; GroupDescription:
 Name: "contextmenu"; Description: "Aggiungi ""Trascrivi con Media Transcriber"" al menu contestuale dei file audio e video"; GroupDescription: "Integrazione con Windows:"; Flags: unchecked
 
 [Files]
-Source: "{#Root}\dist\Media Transcriber\*"; DestDir: "{app}"; Excludes: "\models\*,\bin\*,*.ps1,self_test.json"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#Root}\dist\Media Transcriber\*"; DestDir: "{app}"; Excludes: "\models\*,\bin\*,\data\*,*.ps1,*.cmd,LEGGIMI.txt,self_test.json"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#Root}\models\whisper\large-v3-turbo\*"; DestDir: "{app}\models\whisper\large-v3-turbo"; Flags: ignoreversion nocompression
 Source: "{#Root}\bin\ffmpeg.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "{#Root}\scripts\Install_Context_Menu.ps1"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#Root}\scripts\Remove_Context_Menu.ps1"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Root}\scripts\*.ps1"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Root}\scripts\*.cmd"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Root}\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Root}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 

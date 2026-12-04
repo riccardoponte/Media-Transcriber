@@ -24,7 +24,7 @@ FPS_CHOICES = {"1 ogni 10 secondi": 0.1, "1 ogni 5 secondi": 0.2,
 DEFAULTS = {
     "lingua": "Italiano", "qualita": "Bilanciata", "dispositivo": "Automatico",
     "vad": True, "fotogrammi": False, "fps": "1 al secondo", "tempi_md": True,
-    "formati": ["md", "txt", "srt"], "out_mode": "accanto",
+    "formati": ["md", "txt", "testo", "srt"], "vista": "tempi", "out_mode": "accanto",
     "out_dir": os.path.expanduser("~\\Documents"),
 }
 
@@ -40,12 +40,17 @@ def ui_dir() -> str:
 # Impostazioni
 # --------------------------------------------------------------------------- #
 def load_settings() -> dict:
+    """Impostazioni salvate; se mancano nella cartella dati riprende quelle
+    di una precedente installazione in %APPDATA%."""
     s = dict(DEFAULTS)
-    try:
-        with open(core.settings_path(), encoding="utf-8") as fh:
-            s.update(json.load(fh))
-    except Exception:
-        pass
+    legacy = os.path.join(core.legacy_data_dir(), "settings.json")
+    for path in (core.settings_path(), legacy):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                s.update(json.load(fh))
+            break
+        except Exception:
+            continue
     return s
 
 
@@ -308,7 +313,7 @@ class Api:
         if not r:
             return None
         return {"meta": self._meta(r), "audio": bool(r.info.get("audio")),
-                "segments": [[core.fmt(a), t] for a, b, t in r.segments],
+                "segments": [[core.fmt(a), t, round(a, 2), round(b, 2)] for a, b, t in r.segments],
                 "files": r.files, "out_dir": r.out_dir}
 
     def open_result(self, iid, kind: str) -> dict:
@@ -404,7 +409,8 @@ class Api:
                 res = core.transcribe_file(
                     it["path"], opts, on_progress=on_progress,
                     on_segment=lambda a, b, t, it=it: self._emit(
-                        {"type": "segment", "id": it["id"], "ts": core.fmt(a), "text": t}),
+                        {"type": "segment", "id": it["id"], "ts": core.fmt(a), "text": t,
+                         "a": round(a, 2), "b": round(b, 2)}),
                     log=self._log, cancel=self._cancel)
                 it["result"] = res
                 self._update(it, status="ok", progress=1.0,
@@ -513,7 +519,9 @@ def run_gui(initial_files: list[str]) -> None:
     window.events.loaded += on_loaded
     window.events.shown += on_shown
     window.events.closing += on_closing
-    storage = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"),
-                           core.APP_NAME, "webview")
+    runtime = core.webview2_runtime_dir()
+    if runtime:  # WebView2 portatile incluso nella cartella dell'app
+        webview.settings["WEBVIEW2_RUNTIME_PATH"] = runtime
+    storage = os.path.join(core.data_dir(), "webview")
     webview.start(gui="edgechromium", private_mode=False, storage_path=storage,
                   debug=bool(os.environ.get("MT_DEBUG")))

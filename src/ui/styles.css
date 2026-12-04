@@ -135,10 +135,16 @@ body.screen-workspace .brand-logo { width: 50px; height: 50px; border-radius: 13
 #home { display: grid; place-items: center; padding: 0 40px 92px; }
 #workspace { top: 80px; bottom: 96px; padding: 4px 22px 0; display: grid; gap: 18px;
   grid-template-columns: clamp(400px, 30vw, 480px) minmax(0, 1fr); }
-body.screen-home #workspace { opacity: 0; transform: translateY(24px) scale(.985); pointer-events: none; filter: blur(6px); }
-body.screen-workspace #home { opacity: 0; transform: scale(1.04); pointer-events: none; filter: blur(8px); }
+/* la schermata nascosta diventa invisibile e NON interattiva (visibility blocca anche
+   i figli con pointer-events: auto e la navigazione da tastiera) */
+body.screen-home #workspace { opacity: 0; transform: translateY(24px) scale(.985); filter: blur(6px); }
+body.screen-workspace #home { opacity: 0; transform: scale(1.04); filter: blur(8px); }
+body.screen-home #workspace, body.screen-workspace #home, body.screen-home .app-footer {
+  visibility: hidden; pointer-events: none;
+  transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease), filter var(--t-slow) var(--ease), visibility 0s linear var(--t-slow);
+}
 .app-footer { transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); }
-body.screen-home .app-footer { opacity: 0; transform: translateY(30px); pointer-events: none; }
+body.screen-home .app-footer { opacity: 0; transform: translateY(30px); }
 
 /* ==========================================================================
    Componente: card glass
@@ -391,12 +397,21 @@ body.dragging .dropzone .dropzone-inner { border-color: var(--cyan); background:
 .tab-panel { position: absolute; inset: 0; opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease); }
 .tab-panel.active { opacity: 1; pointer-events: auto; transform: none; }
 
+/* ---------- componente: controllo segmentato ---------- */
+.segmented { display: inline-flex; padding: 3px; gap: 2px; height: 38px; border-radius: 10px; background: rgba(8, 16, 40, .7); border: 1px solid var(--glass-line); margin-right: 6px; }
+.segmented button { display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; border-radius: 7px; font-size: 12.5px; font-weight: 500; color: var(--text-2); white-space: nowrap; transition: background var(--t-fast), color var(--t-fast), box-shadow var(--t-fast); }
+.segmented button .ic { width: 15px; height: 15px; }
+.segmented button:hover { color: var(--text); }
+.segmented button[aria-checked="true"] { color: #fff; background: linear-gradient(135deg, rgba(47, 155, 255, .9), rgba(124, 92, 246, .9)); box-shadow: 0 0 14px rgba(40, 123, 255, .45); }
+
 /* trascrizione */
 .transcript { position: absolute; inset: 0; overflow: auto; padding: 8px 6px 18px 4px; user-select: text; outline: none; }
 .seg { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 14px; padding: 9px 12px; border-radius: 10px; transition: background var(--t-fast); animation: rise var(--t-med) var(--ease) both; }
 .seg:hover { background: rgba(40, 80, 180, .14); }
 .seg time { font: 500 12px/1.9 var(--mono); color: var(--cyan); background: rgba(34, 211, 238, .08); border: 1px solid rgba(34, 211, 238, .2); border-radius: 6px; height: 24px; text-align: center; }
 .seg p { font-size: 15px; line-height: 1.6; color: #E3E9FB; }
+.transcript.plain { padding: 14px 22px 22px 16px; }
+.para { font-size: 15.5px; line-height: 1.75; color: #E3E9FB; margin: 0 0 16px; max-width: 980px; animation: rise var(--t-med) var(--ease) both; }
 .transcript .note { padding: 26px; text-align: center; color: var(--text-2); }
 .transcript .error-box { margin: 10px; padding: 16px 18px; border-radius: var(--r-md); background: rgba(248, 113, 113, .08); border: 1px solid rgba(248, 113, 113, .3); color: #FCA5A5; white-space: pre-wrap; font: 12.5px/1.5 var(--mono); }
 .transcript .error-box b { display: block; font: 600 15px var(--font-display); color: var(--err); margin-bottom: 8px; }
@@ -511,6 +526,8 @@ body.dragging.screen-workspace .drag-veil { opacity: 1; }
   .empty-art { width: min(260px, 60%); }
 }
 @media (max-width: 1240px) {
+  .segmented button { padding: 0 9px; }
+  .segmented button .ic { display: none; }
   .header-pills .pill { padding: 0 13px; }
   .tools .btn { padding: 0 11px; }
   .tab { padding: 0 12px; }

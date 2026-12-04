@@ -138,6 +138,10 @@
         <span class="tab-ink" id="tab-ink"></span>
       </div>
       <div class="tools">
+        <div class="segmented" role="radiogroup" aria-label="Vista della trascrizione">
+          <button role="radio" data-view="tempi" title="Una riga per frase con il minutaggio"><svg class="ic"><use href="#i-clock"/></svg>Con tempi</button>
+          <button role="radio" data-view="testo" title="Testo continuo in paragrafi, senza minutaggio"><svg class="ic"><use href="#i-doc"/></svg>Testo unico</button>
+        </div>
         <button class="btn btn-glass" data-action="copy" title="Copia la trascrizione negli appunti"><svg class="ic"><use href="#i-copy"/></svg>Copia</button>
         <button class="btn btn-glass" data-action="open-md" title="Apri il file Markdown"><svg class="ic"><use href="#i-export"/></svg>Apri .md</button>
         <button class="btn btn-glass" data-action="open-dir" title="Apri la cartella dei risultati"><svg class="ic"><use href="#i-folder"/></svg>Apri cartella</button>
@@ -203,7 +207,8 @@
           <div class="field"><label>Formati</label>
             <div class="checks" id="formats">
               <label class="check"><input type="checkbox" value="md"><span class="box"><svg><use href="#i-check"/></svg></span>Markdown</label>
-              <label class="check"><input type="checkbox" value="txt"><span class="box"><svg><use href="#i-check"/></svg></span>TXT</label>
+              <label class="check" title="Testo con i tempi [mm:ss]"><input type="checkbox" value="txt"><span class="box"><svg><use href="#i-check"/></svg></span>TXT</label>
+              <label class="check" title="Testo unico in paragrafi, senza tempi (testo.txt)"><input type="checkbox" value="testo"><span class="box"><svg><use href="#i-check"/></svg></span>Testo unico</label>
               <label class="check"><input type="checkbox" value="srt"><span class="box"><svg><use href="#i-check"/></svg></span>SRT</label>
               <label class="check"><input type="checkbox" value="vtt"><span class="box"><svg><use href="#i-check"/></svg></span>VTT</label>
             </div>

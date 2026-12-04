@@ -15,3 +15,6 @@ MarkItDown Desktop/
 MarkItDown-Desktop-Setup-*.exe
 build/iscc.log
 build/selftest.json
+# dati locali dell'app portatile e runtime WebView2 opzionale
+data/
+webview2/

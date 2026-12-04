@@ -1,0 +1,31 @@
+MEDIA TRANSCRIBER - VERSIONE PORTATILE
+======================================
+
+Avvio
+  Doppio clic su "Media Transcriber.exe". Non serve installare nulla:
+  Python, librerie, interfaccia, modello Whisper (models\) e FFmpeg (bin\)
+  sono tutti in questa cartella.
+
+Spostare l'app
+  Sposta o copia SEMPRE L'INTERA CARTELLA "Media Transcriber" (anche su una
+  chiavetta o su un altro PC). L'exe da solo non funziona: ha bisogno delle
+  cartelle _internal, models e bin che gli stanno accanto.
+  Per avere l'icona sul desktop usa "Invia a > Desktop (crea collegamento)".
+
+Dati
+  Impostazioni e cache dell'interfaccia vengono salvate nella sottocartella
+  "data", quindi viaggiano con l'app. Se la cartella non è scrivibile
+  (es. dentro C:\Program Files) vengono salvate in %APPDATA%\Media Transcriber.
+
+Menu del tasto destro (facoltativo)
+  "Aggiungi al menu contestuale.cmd"  -> aggiunge "Trascrivi con Media
+  Transcriber" ai file audio e video, solo per l'utente corrente.
+  "Rimuovi dal menu contestuale.cmd"  -> lo toglie.
+  La voce punta all'exe di QUESTA cartella: se sposti l'app, rimuovila e
+  aggiungila di nuovo dalla nuova posizione.
+
+Requisiti
+  Windows 10 o 11 a 64 bit. L'interfaccia usa Microsoft Edge WebView2, già
+  presente in Windows 11 e nei Windows 10 aggiornati. Per un PC che ne fosse
+  privo: copia il runtime WebView2 "Fixed Version" in una sottocartella
+  "webview2" accanto all'exe e l'app la userà automaticamente.

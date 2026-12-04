@@ -25,7 +25,7 @@ def run_cli(args) -> int:
     opts = core.Options(model_path=m.path, model_size=m.size, language=args.lingua,
                         quality=args.qualita, frames=args.fotogrammi,
                         frames_fps=args.fps, output_dir=args.out,
-                        formats=("md", "txt", "srt", "vtt"))
+                        formats=("md", "txt", "testo", "srt", "vtt"))
     rc = 0
     for f in args.files:
         try:

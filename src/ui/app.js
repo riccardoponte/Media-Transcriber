@@ -13,7 +13,7 @@ const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
 const state = {
   api: null, init: null, settings: {}, items: new Map(), order: [], selected: new Set(),
   anchor: null, shown: null, running: false, screen: "home", tab: "transcript",
-  liveSegs: 0, logUnread: false,
+  liveSegs: 0, logUnread: false, segs: [], view: "tempi",
 };
 
 /* ==========================================================================
@@ -288,6 +288,36 @@ function clearTranscript() {
   $("#transcript").innerHTML = "";
   $(".card-main").classList.remove("has-result");
   state.liveSegs = 0;
+  state.segs = [];
+}
+
+/* raggruppa i segmenti in paragrafi (a capo dopo pause > 2 s), come testo.txt */
+function paragraphs(segs, gap = 2) {
+  const out = [];
+  let cur = [], prevEnd = null;
+  for (const s of segs) {
+    if (prevEnd != null && s.a - prevEnd > gap && cur.length) { out.push(cur.join(" ")); cur = []; }
+    cur.push(s.text); prevEnd = s.b;
+  }
+  if (cur.length) out.push(cur.join(" "));
+  return out;
+}
+
+function renderTranscript() {
+  const box = $("#transcript");
+  box.innerHTML = "";
+  box.classList.toggle("plain", state.view === "testo");
+  const frag = document.createDocumentFragment();
+  if (state.view === "testo") paragraphs(state.segs).forEach(t => frag.appendChild(el("p", "para", esc(t))));
+  else state.segs.forEach(s => frag.appendChild(segNode(s.ts, s.text, false)));
+  box.appendChild(frag);
+}
+
+function setView(v) {
+  state.view = v;
+  $$(".segmented button").forEach(b => b.setAttribute("aria-checked", b.dataset.view === v));
+  if (state.segs.length) renderTranscript();
+  if (state.settings.vista !== v) { state.settings.vista = v; saveSettings(); }
 }
 
 function segNode(ts, text, animate = true) {
@@ -301,7 +331,14 @@ function appendSegment(ev) {
   const box = $("#transcript");
   const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
   $(".card-main").classList.add("has-result");
-  box.appendChild(segNode(ev.ts, ev.text));
+  const prev = state.segs[state.segs.length - 1];
+  state.segs.push({ ts: ev.ts, text: ev.text, a: ev.a, b: ev.b });
+  if (state.view === "testo") {
+    box.classList.add("plain");
+    const last = box.lastElementChild;
+    if (last && last.classList.contains("para") && prev && ev.a - prev.b <= 2) last.textContent += " " + ev.text;
+    else box.appendChild(el("p", "para", esc(ev.text)));
+  } else box.appendChild(segNode(ev.ts, ev.text));
   state.liveSegs++;
   if (nearBottom) box.scrollTop = box.scrollHeight;
 }
@@ -322,10 +359,9 @@ async function showItem(id) {
   if (!r || state.shown !== id) return;
   setMeta(r.meta);
   const box = $("#transcript");
-  const frag = document.createDocumentFragment();
-  r.segments.forEach(([ts, text]) => frag.appendChild(segNode(ts, text, false)));
-  if (!r.segments.length) frag.appendChild(el("div", "note", esc(r.audio ? "Nessun parlato riconosciuto." : "Il file non contiene una traccia audio.")));
-  box.appendChild(frag);
+  state.segs = r.segments.map(([ts, text, a, b]) => ({ ts, text, a, b }));
+  renderTranscript();
+  if (!r.segments.length) box.appendChild(el("div", "note", esc(r.audio ? "Nessun parlato riconosciuto." : "Il file non contiene una traccia audio.")));
   box.scrollTop = 0;
   $(".card-main").classList.add("has-result");
   switchTab("transcript");
@@ -436,11 +472,13 @@ async function go() {
 }
 
 async function copyText() {
-  const segs = $$("#transcript .seg").map(n => `[${$("time", n).textContent}] ${$("p", n).textContent}`);
-  const text = segs.length ? segs.join("\n") : $("#transcript").innerText.trim();
+  const text = state.segs.length
+    ? (state.view === "testo" ? paragraphs(state.segs).join("\n\n") : state.segs.map(s => `[${s.ts}] ${s.text}`).join("\n"))
+    : "";
   if (!text) return toast("Niente da copiare: nessuna trascrizione visualizzata.", true);
   const ok = await state.api.copy_text(text);
-  ok ? toast("Trascrizione copiata negli appunti") : toast("Copia non riuscita", true);
+  ok ? toast(state.view === "testo" ? "Testo unico copiato negli appunti" : "Trascrizione con tempi copiata negli appunti")
+     : toast("Copia non riuscita", true);
 }
 
 async function openResult(kind) {
@@ -567,6 +605,8 @@ function bindUI(init) {
     if (b && !b.disabled && actions[b.dataset.action]) actions[b.dataset.action]();
   });
   $$(".tab").forEach(t => t.addEventListener("click", () => switchTab(t.dataset.tab)));
+  $$(".segmented button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+  setView(s.vista === "testo" ? "testo" : "tempi");
 
   // aree di caricamento: click e tastiera
   for (const dz of [$("#hero-drop"), $("#side-drop")]) {

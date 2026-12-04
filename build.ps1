@@ -11,7 +11,7 @@ if (-not (Test-Path models\whisper\large-v3-turbo\model.bin)) { & .\tools\scaric
 New-Item -ItemType Directory -Force "$app\models\whisper", "$app\bin" | Out-Null
 Copy-Item -Recurse -Force models\whisper\large-v3-turbo "$app\models\whisper\"
 Copy-Item -Force bin\ffmpeg.exe "$app\bin\"
-Copy-Item -Force scripts\*.ps1 $app
+Copy-Item -Force scripts\* $app
 & "$app\Media Transcriber.exe" --self-test | Out-Null
 Get-Content "$app\self_test.json" -ErrorAction SilentlyContinue
 $iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
@@ -21,3 +21,5 @@ if ($iscc) {
     subst $drv $PSScriptRoot
     try { & $iscc "$drv\build\MediaTranscriber.iss" } finally { subst $drv /D }
 } else { Write-Warning "Inno Setup non trovato: installer non creato." }
+# versione portatile (ZIP) per la release GitHub
+.\.venv\Scripts\python tools\make_portable_zip.py
